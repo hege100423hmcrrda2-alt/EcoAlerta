@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoAlerta - Cuida tu comunidad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>EcoAlerta</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#reporte">Reportar basura</a>
+            <a href="#reportes">Reportes</a>
+            <!-- Módulo de sesión en el menú -->
+            <span id="usuarioActivo" class="usuario-badge" style="display: none;"></span>
+            <a href="#" id="btnAbrirLogin">Iniciar sesión</a>
+            <a href="#" id="btnCerrarSesion" style="display: none;">Cerrar sesión</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="inicio">
+        <h2>¡Una comunidad limpia comienza contigo!</h2>
+        <p>
+            Ayúdanos a mantener nuestras calles limpias.
+            Reporta los lugares donde encuentres basura.
+        </p>
+        <a href="#reporte" class="boton">Hacer un reporte</a>
+    </section>
+
+    <section id="nosotros" class="seccion">
+        <h2>¿Qué es EcoAlerta?</h2>
+        <p>
+            EcoAlerta es una página web creada para que las
+            personas puedan reportar lugares donde hay basura
+            acumulada en calles, parques y espacios públicos.
+            Nuestro objetivo es crear conciencia y ayudar
+            a mantener limpio nuestro entorno.
+        </p>
+    </section>
+
+    <section id="reporte" class="seccion">
+        <h2>Reportar basura</h2>
+        <p>Completa los siguientes datos para registrar un problema.</p>
+
+        <form id="formulario">
+            <label>¿Dónde encontraste la basura?</label>
+            <select id="zona" required>
+                <option value="">Selecciona una opción</option>
+                <option>Calle</option>
+                <option>Parque</option>
+                <option>Terreno baldío</option>
+                <option>Espacio público</option>
+            </select>
+
+            <label>Ubicación del problema:</label>
+            <input type="text" id="ubicacion"
+            placeholder="Ej. Calle Hidalgo, colonia Centro" required>
+
+            <label>Describe el problema:</label>
+            <textarea id="descripcion"
+            placeholder="Describe dónde está la basura..."
+            required></textarea>
+
+            <button type="submit" class="boton">
+                Enviar reporte
+            </button>
+        </form>
+    </section>
+
+    <section id="reportes" class="seccion">
+        <h2>Reportes realizados</h2>
+        <div id="listaReportes"></div>
+    </section>
+
+    <section class="seccion consejos">
+        <h2>Consejos para mantener limpias las calles</h2>
+        <ul>
+            <li>No tires basura en la calle.</li>
+            <li>Utiliza los botes de basura.</li>
+            <li>Separa los residuos reciclables.</li>
+            <li>Participa en jornadas de limpieza.</li>
+            <li>Invita a otras personas a cuidar el ambiente.</li>
+        </ul>
+    </section>
+
+    <footer>
+        <h3>EcoAlerta</h3>
+        <p>¡Pequeñas acciones pueden lograr grandes cambios!</p>
+        <p>2026 EcoAlerta - Cuidemos nuestro planeta.</p>
+        <!-- Botón para resetear los datos -->
+        <button id="btnResetear" class="boton-reset">Resetear datos</button>
+    </footer>
+
+    <!-- MÓDULO DE INICIO DE SESIÓN (MODAL) -->
+    <div id="modalLogin" class="modal">
+        <div class="modal-contenido">
+            <span id="btnCerrarModal" class="cerrar-modal">&times;</span>
+            <h2>Iniciar sesión</h2>
+            <p>Ingresa tus datos para acceder a EcoAlerta.</p>
+
+            <form id="formLogin">
+                <label>Correo electrónico:</label>
+                <input type="email" id="loginEmail" placeholder="usuario@ejemplo.com" required>
+
+                <label>Contraseña:</label>
+                <input type="password" id="loginPassword" placeholder="********" required>
+
+                <button type="submit" class="boton">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
